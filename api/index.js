@@ -39,7 +39,7 @@ async function getCachedImage(imgName) {
 // ==========================================
 app.get('/api/teste', async (req, res) => {
     try {
-        const { nome, classe, nivel, xp, maxxp, hp, maxhp, mp, money, str, vit, dex, intel, pfp } = req.query;
+        const { nome, classe = 'guerreiro', nivel, xp, maxxp, hp, maxhp, mp, money, str, vit, dex, intel, pfp } = req.query;
         const canvas = createCanvas(600, 400);
         const ctx = canvas.getContext('2d');
 
@@ -190,3 +190,9 @@ app.get('/api/batalha', async (req, res) => {
 });
 
 module.exports = app;
+
+if (require.main === module) {
+    const servidor = app.listen(Number(process.env.PORT || 3000), '127.0.0.1', () => {
+        console.log(`Monarcas API em http://127.0.0.1:${servidor.address().port}`);
+    });
+}
