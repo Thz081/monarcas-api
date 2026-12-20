@@ -39,7 +39,7 @@ async function getCachedImage(imgName) {
 // ==========================================
 app.get('/api/teste', async (req, res) => {
     try {
-        const { nome, classe, nivel, xp, maxxp, hp, maxhp, mp, money, str, vit, dex, intel, pfp } = req.query;
+        const { nome, classe = 'guerreiro', nivel, xp, maxxp, hp, maxhp, mp, money, str, vit, dex, intel, pfp } = req.query;
         const canvas = createCanvas(600, 400);
         const ctx = canvas.getContext('2d');
 
