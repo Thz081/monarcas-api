@@ -190,3 +190,9 @@ app.get('/api/batalha', async (req, res) => {
 });
 
 module.exports = app;
+
+if (require.main === module) {
+    const servidor = app.listen(Number(process.env.PORT || 3000), '127.0.0.1', () => {
+        console.log(`Monarcas API em http://127.0.0.1:${servidor.address().port}`);
+    });
+}
